@@ -217,17 +217,29 @@
     requestAnimationFrame(frame);
   }
 
-  note.textContent = "Loading the latest interviews…";
-  fetch("/.netlify/functions/latest-work")
-    .then(function (response) { return response.json(); })
-    .then(function (data) {
-      posts = (data && data.posts) || [];
-      applyCounts(data && data.counts);
-      note.textContent = "The latest interviews will show here once the feed responds.";
-      render();
-    })
-    .catch(function () {
-      note.textContent = "The latest interviews will show here once the feed responds.";
-      render();
+  function loadJson(url) {
+    var options = {};
+    if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) options.signal = AbortSignal.timeout(8000);
+    return fetch(url, options).then(function (response) {
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json();
+    }).catch(function () {
+      return {};
     });
+  }
+
+  note.textContent = "Loading the latest interviews…";
+  Promise.all([
+    loadJson("/.netlify/functions/latest-work"),
+    loadJson("/instagram-count")
+  ]).then(function (results) {
+    var data = results[0] || {};
+    var instagram = results[1] || {};
+    posts = data.posts || [];
+    var counts = Object.assign({}, data.counts || {});
+    if (instagram.count) counts.instagram = instagram.count;
+    applyCounts(counts);
+    note.textContent = "The latest interviews will show here once the feed responds.";
+    render();
+  });
 })();

@@ -158,12 +158,63 @@
     });
   });
 
+  var countRun = 0;
+
+  function parseCount(value) {
+    var match = String(value).trim().match(/^([0-9]+(?:\.[0-9]+)?)([KMB])?$/i);
+    if (!match) return null;
+    return {
+      number: Number(match[1]),
+      suffix: match[2] ? match[2].toUpperCase() : "",
+      decimals: (match[1].split(".")[1] || "").length
+    };
+  }
+
+  function formatCount(value, decimals, suffix) {
+    var shown = decimals ? value.toFixed(decimals) : String(Math.round(value));
+    return shown + suffix;
+  }
+
   function applyCounts(counts) {
     if (!counts) return;
+    var jobs = [];
     document.querySelectorAll("[data-count]").forEach(function (node) {
-      var value = counts[node.getAttribute("data-count")];
-      if (value) node.textContent = value;
+      var raw = counts[node.getAttribute("data-count")];
+      if (!raw) return;
+      var parsed = parseCount(raw);
+      if (!parsed) {
+        node.textContent = raw;
+        return;
+      }
+      jobs.push({
+        node: node,
+        target: parsed.number,
+        decimals: parsed.decimals,
+        suffix: parsed.suffix
+      });
     });
+    if (!jobs.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      jobs.forEach(function (job) {
+        job.node.textContent = formatCount(job.target, job.decimals, job.suffix);
+      });
+      return;
+    }
+    var start = null;
+    var duration = 2600;
+    var token = ++countRun;
+    function frame(now) {
+      if (token !== countRun) return;
+      if (start === null) start = now;
+      var progress = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      jobs.forEach(function (job) {
+        job.node.textContent = formatCount(job.target * eased, job.decimals, job.suffix);
+      });
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
   note.textContent = "Loading the latest interviews…";

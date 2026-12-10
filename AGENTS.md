@@ -29,7 +29,7 @@ Forms stay on their existing provider.
 - Do not use Netlify Forms.
 - Do not add `data-netlify`, a `form-name` field, or a honeypot.
 - Do not tell a future edit to switch the contact form to Netlify Forms.
-- The Contact page form is the existing Elementor form. Its form id is `807164a` and its post id is `175`. It posts to the current WordPress handler at `https://freedomandwhiskeyus.com/wp-admin/admin-ajax.php` with action `elementor_pro_forms_send_form`. Keep that form, id, fields, and endpoint.
+- The Contact page form is the Jotform iframe at `https://form.jotform.com/263429101883054`. Keep that embed. Do not put the old Elementor form back.
 - Latest work is embedded from YouTube, TikTok, Instagram, X, and Facebook through `netlify/functions/latest-work.js`. Do not download or rehost those videos.
 - Articles, recipes, products, and the podcast live under `/archive/` with 301s from the old URLs. Do not put them back in the nav. The Printify frame and the Podbean player stay on those archived pages.
 

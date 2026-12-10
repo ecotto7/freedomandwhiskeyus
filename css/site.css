@@ -10,7 +10,7 @@
   --gold: #c38e3b;
   --gold-deep: #cc8b22;
   --cream: #f6f1e4;
-  --paper: #f3efe4;
+  --paper: #378077;
   --burgundy: #5e0014;
   --wine: #540b16;
   --ink: #102b28;
@@ -25,7 +25,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--cream);
   font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 1.05rem;
   line-height: 1.6;
@@ -102,12 +102,29 @@ a { color: inherit; }
 
 .banner {
   background: var(--green-mid);
-  padding: 1.25rem 1rem 0.5rem;
+  padding: 0.85rem 1.25rem;
 }
 
-.banner img {
-  width: min(920px, 100%);
+.banner-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.65rem;
   margin: 0 auto;
+  max-width: 1100px;
+  color: var(--gold);
+  font-family: "Blue Spirits", Georgia, serif;
+  font-size: clamp(1.05rem, 3.5vw, 3.2rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.banner-line img {
+  width: auto;
+  height: 1.45em;
+  margin: 0;
+  flex: none;
 }
 
 .wrap {
@@ -124,6 +141,7 @@ a { color: inherit; }
 }
 
 .portrait {
+  background: #0f2c29;
   border: 6px solid var(--green);
   box-shadow: 8px 8px 0 var(--gold);
 }
@@ -133,7 +151,7 @@ a { color: inherit; }
   font-family: Oswald, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--burgundy);
+  color: var(--cream);
   font-weight: 600;
 }
 
@@ -141,10 +159,14 @@ h1, h2, .script {
   font-family: "Blue Spirits", Georgia, serif;
   font-weight: 400;
   line-height: 1.05;
-  color: var(--green);
+  color: var(--cream);
 }
 
-h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: 0 0 0.8rem; }
+h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  margin: 0 0 0.8rem;
+  color: var(--gold);
+}
 
 h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 0.6rem; }
 
@@ -321,7 +343,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 0.6rem; }
   width: min(540px, 100%);
   min-height: 520px;
   border: 0;
-  background: #fff;
+  background: var(--paper);
 }
 
 .partners {
@@ -354,11 +376,13 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 0.6rem; }
 }
 
 .panel {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--paper);
+  color: var(--cream);
   padding: 1.2rem 1.3rem;
 }
 
-.section-wine .panel { background: rgba(0, 0, 0, 0.18); }
+.section-dark .panel h2,
+.section-wine .panel h2 { color: var(--gold); }
 
 .button {
   display: inline-block;
@@ -418,63 +442,21 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 0.6rem; }
 .archive-list a {
   display: block;
   padding: 1rem 1.1rem;
-  background: #fff;
+  background: var(--paper);
+  color: var(--cream);
   border-left: 6px solid var(--gold);
   text-decoration: none;
   font-family: Oswald, sans-serif;
   font-size: 1.4rem;
 }
 
-.contact-form {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 1.3rem;
-}
+.contact-frame { margin-top: 1.3rem; }
 
-.contact-form label {
-  display: grid;
-  gap: 0.35rem;
-  font-family: Oswald, sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--burgundy);
-}
-
-.contact-form input,
-.contact-form textarea {
+.contact-frame iframe {
+  display: block;
   width: 100%;
-  border: 2px solid var(--green);
-  background: #fff;
-  color: var(--ink);
-  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 1rem;
-  letter-spacing: 0;
-  text-transform: none;
-  font-weight: 400;
-  padding: 0.7rem 0.8rem;
+  max-width: 100%;
 }
-
-.contact-form textarea { min-height: 8rem; resize: vertical; }
-
-.contact-form button {
-  justify-self: start;
-  border: 0;
-  cursor: pointer;
-}
-
-.contact-form .elementor-message {
-  padding: 0.75rem 0.85rem;
-  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: 0;
-  text-transform: none;
-  font-weight: 400;
-}
-
-.contact-form .elementor-message-success { background: #e7f0ea; color: var(--green); }
-
-.contact-form .elementor-message-danger { background: #f8e6e8; color: var(--burgundy); }
 
 .prose { max-width: 68ch; }
 

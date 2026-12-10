@@ -345,26 +345,30 @@ function readInstagramCount(html) {
   return null;
 }
 
-function instagramNote(html) {
-  var text = String(html || "");
-  var title = ((text.match(/<title>([^<]*)<\/title>/i) || [])[1] || "").replace(/\s+/g, " ").trim();
-  var keys = ["Followers", "follower_count", "edge_followed_by", "og:description"];
-  var flags = keys.filter(function (key) { return text.indexOf(key) !== -1; });
-  return "len " + text.length + " title " + title.slice(0, 80) + " flags " + (flags.join(",") || "none");
+async function countInstagramFromGoogle() {
+  var html = await fetchText("https://profile.google.com/@freedomandwhiskeyus");
+  var match = html.match(/Instagram\s+@freedomandwhiskeyus\s+([0-9][0-9.,]*[KMB]?)\s+followers/i);
+  return match ? publishCount(match[1]) : null;
 }
 
 async function countInstagram() {
   var ua = "Mozilla/5.0 (compatible; FreedomAndWhiskey/1.0; +https://freedomandwhiskeyus.com/)";
   var profile = "https://www.instagram.com/freedomandwhiskeyus/";
-  var page = await fetchHtml(profile, ua, "");
-  var count = readInstagramCount(page.html);
-  if (count) return count;
-  if (page.cookie) {
-    page = await fetchHtml(profile, ua, page.cookie);
-    count = readInstagramCount(page.html);
+  try {
+    var page = await fetchHtml(profile, ua, "");
+    var count = readInstagramCount(page.html);
     if (count) return count;
+    if (page.cookie) {
+      page = await fetchHtml(profile, ua, page.cookie);
+      count = readInstagramCount(page.html);
+      if (count) return count;
+    }
+  } catch (error) {
+    // Instagram often answers Netlify with a login page. The Google profile still lists the count.
   }
-  throw new Error("Instagram page had no follower count (" + instagramNote(page.html) + ")");
+  var published = await countInstagramFromGoogle();
+  if (published) return published;
+  throw new Error("Instagram follower count was not on the profile page or the Google profile");
 }
 
 async function countX() {

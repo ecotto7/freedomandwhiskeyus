@@ -1,0 +1,511 @@
+@font-face {
+  font-family: "Blue Spirits";
+  src: url("/wp-content/uploads/2024/01/Blue-Spirits-2.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --green: #102b28;
+  --green-mid: #204945;
+  --gold: #c38e3b;
+  --gold-deep: #cc8b22;
+  --cream: #f6f1e4;
+  --paper: #f3efe4;
+  --burgundy: #5e0014;
+  --wine: #540b16;
+  --ink: #102b28;
+  --line: rgba(16, 43, 40, 0.16);
+  --header: 4.5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--gold);
+  color: var(--green);
+  padding: 0.5rem 0.8rem;
+  z-index: 10;
+}
+
+.skip:focus { top: 1rem; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header);
+  padding: 0.6rem 1.25rem;
+  background: var(--green);
+  color: var(--cream);
+}
+
+.wordmark {
+  font-family: "Blue Spirits", Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--gold);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: Oswald, Roboto, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.7rem;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.4rem;
+}
+
+.site-nav a {
+  color: var(--gold);
+  font-family: Oswald, Roboto, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0.1rem;
+}
+
+.site-nav a[aria-current="page"],
+.site-nav a:hover { border-bottom-color: var(--wine); }
+
+.banner {
+  background: var(--green-mid);
+  padding: 1.25rem 1rem 0.5rem;
+}
+
+.banner img {
+  width: min(920px, 100%);
+  margin: 0 auto;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 380px) 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem 0 1rem;
+}
+
+.portrait {
+  border: 6px solid var(--green);
+  box-shadow: 8px 8px 0 var(--gold);
+}
+
+.kicker {
+  margin: 0 0 0.3rem;
+  font-family: Oswald, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+h1, h2, .script {
+  font-family: "Blue Spirits", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--green);
+}
+
+h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: 0 0 0.8rem; }
+
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 0.6rem; }
+
+.lede { font-size: 1.15rem; margin-top: 0; }
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0 0.4rem;
+}
+
+.platforms a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-height: 100%;
+  padding: 0.75rem 0.7rem;
+  background: var(--green);
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.platforms strong {
+  font-family: Oswald, sans-serif;
+  font-size: 1.45rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.platforms span,
+.fine {
+  color: #8d8474;
+  font-size: 0.85rem;
+}
+
+.platforms a span {
+  color: #d9d0bf;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.section { padding: 2.5rem 0; }
+
+.section-dark {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.section-dark h2 { color: var(--gold); }
+
+.section-wine {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.section-wine h2 { color: var(--gold); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.filters button {
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: Oswald, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--green);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--green-mid);
+  color: var(--cream);
+  min-width: 0;
+}
+
+.card-play {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #071614;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+}
+
+.card-play.portrait { aspect-ratio: 9 / 16; }
+
+.card-play img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card > iframe,
+.card-play iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
+}
+
+.card > iframe.portrait,
+.card-play.portrait iframe { aspect-ratio: 9 / 16; }
+
+.play-mark {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  background: var(--gold);
+  color: var(--green);
+  font-family: Oswald, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.45rem;
+}
+
+.card-body { padding: 0.75rem 0.8rem 0.9rem; }
+
+.platform-tag {
+  font-family: Oswald, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
+.card h3 {
+  margin: 0.25rem 0 0;
+  font-family: Roboto, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card h3 a { color: var(--cream); }
+
+.status, .fallback {
+  padding: 1rem 0;
+}
+
+.fallback iframe,
+.fallback blockquote {
+  width: min(540px, 100%);
+  min-height: 520px;
+  border: 0;
+  background: #fff;
+}
+
+.partners {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.8rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.partners li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 5.5rem;
+  padding: 0.8rem;
+  border: 1px solid var(--gold);
+  font-family: Oswald, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1.2rem 1.3rem;
+}
+
+.section-wine .panel { background: rgba(0, 0, 0, 0.18); }
+
+.button {
+  display: inline-block;
+  margin-top: 0.6rem;
+  background: var(--gold);
+  color: var(--green);
+  font-family: Oswald, sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.65rem 1rem;
+}
+
+.button.dark {
+  background: var(--green);
+  color: var(--gold);
+}
+
+.site-footer {
+  background: var(--green);
+  color: var(--cream);
+  padding: 2rem 0 2.4rem;
+}
+
+.site-footer h2 {
+  color: var(--cream);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  max-width: none;
+}
+
+.site-footer h2 span { white-space: nowrap; }
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.socials a {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+
+.socials img { width: 72px; height: 72px; }
+
+.archive-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.archive-list a {
+  display: block;
+  padding: 1rem 1.1rem;
+  background: #fff;
+  border-left: 6px solid var(--gold);
+  text-decoration: none;
+  font-family: Oswald, sans-serif;
+  font-size: 1.4rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.3rem;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-family: Oswald, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 2px solid var(--green);
+  background: #fff;
+  color: var(--ink);
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  padding: 0.7rem 0.8rem;
+}
+
+.contact-form textarea { min-height: 8rem; resize: vertical; }
+
+.contact-form button {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+}
+
+.contact-form .elementor-message {
+  padding: 0.75rem 0.85rem;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+
+.contact-form .elementor-message-success { background: #e7f0ea; color: var(--green); }
+
+.contact-form .elementor-message-danger { background: #f8e6e8; color: var(--burgundy); }
+
+.prose { max-width: 68ch; }
+
+.prose p:first-of-type { font-size: 1.15rem; }
+
+@media (max-width: 860px) {
+  .nav-toggle { display: block; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: var(--header);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--wine);
+    padding: 0.4rem 0 0.8rem;
+  }
+
+  .site-nav.is-open { display: flex; }
+
+  .site-nav a { padding: 0.7rem 1.25rem; }
+
+  .hero, .split, .platforms, .partners { grid-template-columns: 1fr 1fr; }
+
+  .hero { grid-template-columns: 1fr; }
+
+  .portrait { max-width: 420px; }
+}
+
+@media (max-width: 560px) {
+  .platforms, .partners, .split { grid-template-columns: 1fr; }
+}

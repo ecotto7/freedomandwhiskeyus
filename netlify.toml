@@ -1,0 +1,202 @@
+# Static site. Publish the repository root. No build.
+[build]
+  publish = "."
+  command = ""
+
+# Old WordPress and Elementor URLs. Paths differ from their targets, so a
+# forwarded query string cannot match the same rule again.
+
+[[redirects]]
+  from = "/wp-login.php"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/wp-signup.php"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/xmlrpc.php"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/wp-admin"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/wp-admin/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/wp-json"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/wp-json/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/feed"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/feed/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/comments/feed"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/comments/feed/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/index.php"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/sample-home-page"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/sample-home-page/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/category/uncategorized"
+  to = "/archive/articles/"
+  status = 301
+
+[[redirects]]
+  from = "/category/uncategorized/"
+  to = "/archive/articles/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/articles"
+  to = "/archive/articles/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/articles/"
+  to = "/archive/articles/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/recipe"
+  to = "/archive/recipes/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/recipe/"
+  to = "/archive/recipes/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/cocktail"
+  to = "/archive/recipes/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/cocktail/"
+  to = "/archive/recipes/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/ootcr"
+  to = "/archive/out-of-the-closet-republican/"
+  status = 301
+
+[[redirects]]
+  from = "/tag/ootcr/"
+  to = "/archive/out-of-the-closet-republican/"
+  status = 301
+
+[[redirects]]
+  from = "/articles/page/1"
+  to = "/archive/articles/"
+  status = 301
+
+[[redirects]]
+  from = "/articles/page/1/"
+  to = "/archive/articles/"
+  status = 301
+
+[[redirects]]
+  from = "/articles/page/:n"
+  to = "/archive/articles/:n/"
+  status = 301
+
+[[redirects]]
+  from = "/articles/page/:n/"
+  to = "/archive/articles/:n/"
+  status = 301
+
+[[redirects]]
+  from = "/recipes/page/1"
+  to = "/archive/recipes/"
+  status = 301
+
+[[redirects]]
+  from = "/recipes/page/1/"
+  to = "/archive/recipes/"
+  status = 301
+
+[[redirects]]
+  from = "/recipes/page/:n"
+  to = "/archive/recipes/:n/"
+  status = 301
+
+[[redirects]]
+  from = "/recipes/page/:n/"
+  to = "/archive/recipes/:n/"
+  status = 301
+
+[[redirects]]
+  from = "/out-of-the-closet-republican/page/1"
+  to = "/archive/out-of-the-closet-republican/"
+  status = 301
+
+[[redirects]]
+  from = "/out-of-the-closet-republican/page/1/"
+  to = "/archive/out-of-the-closet-republican/"
+  status = 301
+
+[[redirects]]
+  from = "/out-of-the-closet-republican/page/:n"
+  to = "/archive/out-of-the-closet-republican/:n/"
+  status = 301
+
+[[redirects]]
+  from = "/out-of-the-closet-republican/page/:n/"
+  to = "/archive/out-of-the-closet-republican/:n/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy-Report-Only = """default-src 'self'; script-src 'self' 'unsafe-inline' https://app.ecwid.com https://connect.facebook.net https://platform.twitter.com https://tenor.com https://video.foxbusiness.com https://video.foxnews.com https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://www.instagram.com https://www.tiktok.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn-us.com https://*.tiktokcdn.com https://abs.twimg.com https://i.ytimg.com https://media.tenor.com https://pbs.twimg.com https://ton.twimg.com https://www.tiktok.com https://yt3.ggpht.com; font-src 'self' data:; frame-src https://app.ecwid.com https://freedom-and-whiskey.printify.me https://platform.twitter.com https://syndication.twitter.com https://tenor.com https://video.foxbusiness.com https://video.foxnews.com https://www.facebook.com https://www.instagram.com https://www.podbean.com https://www.tiktok.com https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://app.ecwid.com https://freedomandwhiskeyus.com https://graph.facebook.com https://platform.twitter.com https://region1.google-analytics.com https://syndication.twitter.com https://tenor.com https://video.foxbusiness.com https://video.foxnews.com https://www.facebook.com https://www.google-analytics.com https://www.googletagmanager.com https://www.instagram.com https://www.tiktok.com https://www.youtube.com; media-src 'self' https://freedomandwhiskeyus.com; object-src 'none'; base-uri 'self'; form-action 'self' https://freedomandwhiskeyus.com"""
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

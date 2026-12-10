@@ -1,3 +1,6 @@
+var https = require("https");
+var zlib = require("zlib");
+
 var CHANNEL_ID = "UC5dhq8NyRC44cbz5pBCw2Zg";
 var PER_PLATFORM = 8;
 
@@ -20,6 +23,56 @@ async function fetchText(url) {
     throw new Error(response.status + " " + url);
   }
   return response.text();
+}
+
+function fetchHtml(url, userAgent) {
+  return new Promise(function (resolve, reject) {
+    var hops = 0;
+    function once(target) {
+      hops += 1;
+      if (hops > 4) {
+        reject(new Error("too many redirects " + url));
+        return;
+      }
+      var req = https.get(target, {
+        headers: {
+          "User-Agent": userAgent,
+          "Accept": "text/html,application/xhtml+xml",
+          "Accept-Language": "en-US,en;q=0.9"
+        }
+      }, function (res) {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+          res.resume();
+          once(new URL(res.headers.location, target).href);
+          return;
+        }
+        var chunks = [];
+        res.on("data", function (chunk) { chunks.push(chunk); });
+        res.on("end", function () {
+          if (res.statusCode < 200 || res.statusCode >= 300) {
+            reject(new Error(res.statusCode + " " + target));
+            return;
+          }
+          var body = Buffer.concat(chunks);
+          var encoding = String(res.headers["content-encoding"] || "").toLowerCase();
+          try {
+            if (encoding === "gzip") body = zlib.gunzipSync(body);
+            else if (encoding === "deflate") body = zlib.inflateSync(body);
+            else if (encoding === "br") body = zlib.brotliDecompressSync(body);
+          } catch (error) {
+            reject(error);
+            return;
+          }
+          resolve(body.toString("utf8"));
+        });
+      });
+      req.setTimeout(8000, function () {
+        req.destroy(new Error("timeout " + target));
+      });
+      req.on("error", reject);
+    }
+    once(url);
+  });
 }
 
 function youtubeFromRss(xml) {
@@ -267,10 +320,27 @@ async function countTikTok() {
   return match ? publishCount(match[1]) : null;
 }
 
-async function countInstagram() {
-  var html = await fetchText("https://www.instagram.com/freedomandwhiskeyus/");
-  var match = html.match(/([0-9][0-9.,]*[KMB]?)\s+Followers/i);
+function readInstagramCount(html) {
+  var match = String(html || "").match(/([0-9][0-9.,]*[KMB]?)\s+Followers/i);
   return match ? publishCount(match[1]) : null;
+}
+
+async function countInstagram() {
+  var agents = [
+    "Mozilla/5.0 (compatible; FreedomAndWhiskey/1.0; +https://freedomandwhiskeyus.com/)",
+    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    "Twitterbot/1.0"
+  ];
+  var profile = "https://www.instagram.com/freedomandwhiskeyus/";
+  var note = "";
+  for (var i = 0; i < agents.length; i++) {
+    var html = await fetchHtml(profile, agents[i]);
+    var count = readInstagramCount(html);
+    if (count) return count;
+    var title = ((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || "").replace(/\s+/g, " ").trim();
+    note = "len " + html.length + " title " + title.slice(0, 80);
+  }
+  throw new Error("Instagram page had no follower count (" + note + ")");
 }
 
 async function countX() {

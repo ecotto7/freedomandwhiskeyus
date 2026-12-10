@@ -25,7 +25,14 @@ async function fetchText(url) {
   return response.text();
 }
 
-function fetchHtml(url, userAgent) {
+function cookieHeader(setCookie) {
+  var list = Array.isArray(setCookie) ? setCookie : (setCookie ? [setCookie] : []);
+  return list.map(function (item) {
+    return String(item).split(";")[0];
+  }).filter(Boolean).join("; ");
+}
+
+function fetchHtml(url, userAgent, cookie) {
   return new Promise(function (resolve, reject) {
     var hops = 0;
     function once(target) {
@@ -34,12 +41,14 @@ function fetchHtml(url, userAgent) {
         reject(new Error("too many redirects " + url));
         return;
       }
+      var headers = {
+        "User-Agent": userAgent,
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-US,en;q=0.9"
+      };
+      if (cookie) headers.Cookie = cookie;
       var req = https.get(target, {
-        headers: {
-          "User-Agent": userAgent,
-          "Accept": "text/html,application/xhtml+xml",
-          "Accept-Language": "en-US,en;q=0.9"
-        }
+        headers: headers
       }, function (res) {
         if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
           res.resume();
@@ -63,7 +72,10 @@ function fetchHtml(url, userAgent) {
             reject(error);
             return;
           }
-          resolve(body.toString("utf8"));
+          resolve({
+            html: body.toString("utf8"),
+            cookie: cookieHeader(res.headers["set-cookie"]) || cookie || ""
+          });
         });
       });
       req.setTimeout(8000, function () {
@@ -321,26 +333,38 @@ async function countTikTok() {
 }
 
 function readInstagramCount(html) {
-  var match = String(html || "").match(/([0-9][0-9.,]*[KMB]?)\s+Followers/i);
-  return match ? publishCount(match[1]) : null;
+  var text = String(html || "");
+  var match = text.match(/([0-9][0-9.,]*[KMB]?)\s+Followers/i);
+  if (match) return publishCount(match[1]);
+  var json = text.match(/"edge_followed_by"\s*:\s*\{\s*"count"\s*:\s*(\d+)/);
+  if (json) return publishCount(json[1]);
+  var escaped = text.match(/edge_followed_by\\?"\s*:\s*\\?\{\s*\\?"count\\?"\s*:\s*(\d+)/);
+  if (escaped) return publishCount(escaped[1]);
+  var plain = text.match(/"follower_count"\s*:\s*(\d+)/);
+  if (plain) return publishCount(plain[1]);
+  return null;
+}
+
+function instagramNote(html) {
+  var text = String(html || "");
+  var title = ((text.match(/<title>([^<]*)<\/title>/i) || [])[1] || "").replace(/\s+/g, " ").trim();
+  var keys = ["Followers", "follower_count", "edge_followed_by", "og:description"];
+  var flags = keys.filter(function (key) { return text.indexOf(key) !== -1; });
+  return "len " + text.length + " title " + title.slice(0, 80) + " flags " + (flags.join(",") || "none");
 }
 
 async function countInstagram() {
-  var agents = [
-    "Mozilla/5.0 (compatible; FreedomAndWhiskey/1.0; +https://freedomandwhiskeyus.com/)",
-    "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
-    "Twitterbot/1.0"
-  ];
+  var ua = "Mozilla/5.0 (compatible; FreedomAndWhiskey/1.0; +https://freedomandwhiskeyus.com/)";
   var profile = "https://www.instagram.com/freedomandwhiskeyus/";
-  var note = "";
-  for (var i = 0; i < agents.length; i++) {
-    var html = await fetchHtml(profile, agents[i]);
-    var count = readInstagramCount(html);
+  var page = await fetchHtml(profile, ua, "");
+  var count = readInstagramCount(page.html);
+  if (count) return count;
+  if (page.cookie) {
+    page = await fetchHtml(profile, ua, page.cookie);
+    count = readInstagramCount(page.html);
     if (count) return count;
-    var title = ((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || "").replace(/\s+/g, " ").trim();
-    note = "len " + html.length + " title " + title.slice(0, 80);
   }
-  throw new Error("Instagram page had no follower count (" + note + ")");
+  throw new Error("Instagram page had no follower count (" + instagramNote(page.html) + ")");
 }
 
 async function countX() {
@@ -397,7 +421,7 @@ exports.handler = async function () {
     statusCode: 200,
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "public, max-age=900"
+      "cache-control": counts.instagram ? "public, max-age=900" : "public, max-age=60"
     },
     body: JSON.stringify({ posts: posts, counts: counts, errors: errors })
   };
